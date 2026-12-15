@@ -1,0 +1,15 @@
+# Reference unit. `itp-backup service install` generates this automatically.
+[Unit]
+Description=ITP-Backup scheduler
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+Environment=PYTHONPATH=/opt/itp-backup
+ExecStart=/usr/bin/python3 -m itp_backup daemon
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

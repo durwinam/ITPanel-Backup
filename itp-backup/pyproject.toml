@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "itp-backup"
+dynamic = ["version"]
+description = "Backup, restore and scheduling toolkit for IDONT-PANEL with Telegram delivery"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+socks = ["PySocks"]
+dev = ["ruff"]
+
+[project.scripts]
+itp-backup = "itp_backup.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.dynamic]
+version = { attr = "itp_backup.constants.VERSION" }
+
+[tool.ruff]
+line-length = 120
+target-version = "py38"
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E701", "E702", "UP015", "UP022", "B008"]

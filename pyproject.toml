@@ -1,9 +1,0 @@
-[tool.pytest.ini_options]
-testpaths = ["tests"]
-addopts = "-ra"
-
-[project]
-name = "itpanel-backup"
-version = "0.2.0"
-description = "Encrypted backup control center for IDONT PANEL and IDONT NODE"
-requires-python = ">=3.11"
